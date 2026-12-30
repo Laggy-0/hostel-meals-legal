@@ -1,77 +1,86 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hostel Meals: Privacy Policy</title>
-<style>
-:root{--bg:#fff;--fg:#1c1b1f;--muted:#5f6368;--accent:#0b6b4f;--line:#e2e2e2}
-@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#e6e1e5;--muted:#a8a8a8;--accent:#6fd3b0;--line:#333}}
-body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;max-width:760px;margin:2rem auto;padding:0 1rem}
-h1{font-size:1.7rem}h2{font-size:1.2rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
-a{color:var(--accent)}.muted{color:var(--muted)}li{margin:.3rem 0}
-table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top;font-size:.95rem}
-</style></head><body>
-<h1>Privacy Policy</h1>
-<p class="muted">Last updated: 5 December 2026</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Hostel Meals</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.65; color: #1c1b1f; }
+    h1, h2 { color: #0f3d2e; }
+    h2 { margin-top: 1.8rem; }
+    code { background: #f2f4f3; padding: 2px 6px; border-radius: 4px; }
+    .meta { color: #555; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — Hostel Meals</h1>
+  <p class="meta">
+    <strong>Effective / Last Updated:</strong> 31 December 2026<br/>
+    <strong>App:</strong> Hostel Meals (<code>com.hostelmeals</code>)<br/>
+    <strong>Developer / Data Controller:</strong> محمد موفق بهجت عبد الرحمن شعبان<br/>
+    <strong>Privacy Point of Contact:</strong> <a href="mailto:hostelmealssupport@gmail.com">hostelmealssupport@gmail.com</a>
+  </p>
 
-<p>Hostel Meals (&ldquo;the app&rdquo;) is operated by <strong>محمد موفق بهجت عبد الرحمن شعبان</strong>, an individual developer (&ldquo;we&rdquo;, &ldquo;us&rdquo;). This policy explains what data the app uses, where it is kept, and the choices you have. Questions: <a href="mailto:hostelmealssupport@gmail.com">hostelmealssupport@gmail.com</a>.</p>
+  <p>Hostel Meals is an independent student utility app operated by محمد موفق بهجت عبد الرحمن شعبان that helps Cairo University hostel residents manage daily meal reservations and optionally trade dinner items with peers in their building via the Dinner Exchange Arena. Hostel Meals is <strong>not</strong> affiliated with, endorsed by, or operated by Cairo University.</p>
 
-<p><strong>Hostel Meals is an independent app. It is not affiliated with, endorsed by or sponsored by any university or its hostel administration.</strong></p>
+  <h2>1. Information We Access, Collect, and Where It Lives</h2>
+  <ul>
+    <li><strong>App Account Information (collected &amp; stored on our server):</strong> Email address, salted password hash (<code>argon2id</code>), internal account ID (UUID), and your 14-digit Egyptian National ID (stored using a keyed cryptographic HMAC for uniqueness plus AES-256-GCM encryption so one account belongs to one student).</li>
+    <li><strong>Hostel Portal Password (stored ONLY on your device):</strong> Your Cairo University hostel portal password is encrypted locally on your Android device using Tink AES-256-GCM backed by Android Keystore (<code>allowBackup="false"</code>). It is <strong>never</strong> transmitted to, seen by, or logged on our servers. Your phone connects directly to <code>hostel.cu.edu.eg</code>.</li>
+    <li><strong>Local Meal Plans &amp; History (stored ONLY on your device):</strong> Your selected meal dates, cached monthly meal receiving report, notification preferences, and local reservation history remain in app-private storage on your device and are automatically wiped when a different student signs in or when you delete your account.</li>
+    <li><strong>Subscription &amp; Purchase History:</strong> Purchases and billing are processed exclusively by Google Play. We use RevenueCat as a service provider to validate your subscription entitlement (<code>premium</code>) using your internal account UUID and mirror active/expiry status on our server. We never receive or store your payment card details.</li>
+    <li><strong>Dinner Exchange Arena (Optional User-Generated Content):</strong> Only if you explicitly opt in and accept the in-app Arena consent &amp; conduct terms, our server processes:
+      <ul>
+        <li>Your selected hostel building room and your first name (displayed to other verified students in that building's room; your National ID is never shown).</li>
+        <li>Your swap offers/proposals (dinner items offered and requested) and swap reliability counters (completed, failed, and no-show counts).</li>
+        <li>Your optional meetup spot note and optional WhatsApp/phone number — kept <strong>private</strong> until a swap is mutually matched, revealed <strong>only</strong> to your matched swap partner, and automatically scrubbed after the evening session ends.</li>
+        <li>Your user block list (enforced bilaterally so blocked users cannot see or interact with each other) and safety reports submitted for moderation review.</li>
+      </ul>
+    </li>
+    <li><strong>Technical Connection Metadata:</strong> When your device connects to our backend API or RevenueCat, standard network request metadata (such as IP address) is transiently processed for security, abuse/rate-limit protection, and subscription validation. We do <strong>not</strong> collect GPS or precise location data.</li>
+  </ul>
 
-<h2>1. What the app does with your data, in short</h2>
-<ul>
-<li>Your <strong>school (hostel website) password stays on your phone</strong>, encrypted. It is never sent to our servers.</li>
-<li>We keep a small account on our server: your email, a hashed app password, and your national ID.</li>
-<li>No advertising, no analytics, no tracking, and we never sell your data.</li>
-</ul>
+  <h2>2. How We Use Information</h2>
+  <ul>
+    <li>Create and authenticate your app account and keep one subscription tied to one student account.</li>
+    <li>Enable on-device meal reservations, confirmation prompts, drift checks, and pickup reminders.</li>
+    <li>Operate the real-time Dinner Exchange Arena rooms, enforce user blocks, prevent spam/abuse, and investigate user safety reports.</li>
+    <li>Respond to privacy inquiries and customer support requests sent to <a href="mailto:hostelmealssupport@gmail.com">hostelmealssupport@gmail.com</a>.</li>
+  </ul>
+  <p>We do <strong>not</strong> sell your personal data, do <strong>not</strong> share your data with advertisers or data brokers, do <strong>not</strong> show third-party ads, and do <strong>not</strong> include third-party advertising or analytics tracking SDKs.</p>
 
-<h2>2. Data we store on our servers</h2>
-<table>
-<tr><th>Data</th><th>Why</th><th>How it is protected</th></tr>
-<tr><td>Email address</td><td>Your account and support</td><td>Stored in our database</td></tr>
-<tr><td>App password</td><td>Logging in to your Hostel Meals account</td><td>Never stored as text. Only a one-way hash (argon2id) is kept.</td></tr>
-<tr><td>National ID</td><td>So that one account belongs to one student, and for support</td><td>Stored encrypted (AES-256-GCM) plus a keyed hash used to check uniqueness</td></tr>
-<tr><td>Random account identifier</td><td>Linking your account to your subscription</td><td>Randomly generated; contains no personal information</td></tr>
-<tr><td>Subscription status and purchase events</td><td>Knowing whether your Premium subscription is active</td><td>Received from RevenueCat (see section 5)</td></tr>
-<tr><td>Technical request logs (for example IP address and time)</td><td>Running and securing the service</td><td>Kept by our hosting provider for a limited time</td></tr>
-</table>
+  <h2>3. Service Providers</h2>
+  <p>We use the following third-party service providers solely to operate Hostel Meals on our behalf under encrypted connections:</p>
+  <ul>
+    <li><strong>Render &amp; Neon:</strong> Cloud hosting and PostgreSQL database infrastructure for our backend API and Arena WebSocket rooms.</li>
+    <li><strong>Google Play &amp; RevenueCat:</strong> Subscription billing and entitlement verification.</li>
+  </ul>
 
-<h2>3. Data that stays only on your phone</h2>
-<ul>
-<li>Your school password (encrypted with the Android Keystore).</li>
-<li>Your name and photo as shown by the hostel website, your chosen meals, reservation history, the monthly table, and your settings.</li>
-</ul>
-<p>We do not receive any of this. It is removed when you uninstall the app. Logging out keeps your school password on the phone so you can log back in quickly. Deleting your account inside the app, or uninstalling the app, removes it.</p>
+  <h2>4. Data Security &amp; Handling Procedures</h2>
+  <ul>
+    <li><strong>Encryption in transit:</strong> All communication between the Android app, our backend server, and RevenueCat is encrypted using HTTPS/TLS and WSS.</li>
+    <li><strong>Encryption at rest:</strong> On your phone, your hostel portal password and app session token are encrypted using Tink AES-256-GCM backed by Android Keystore with Android cloud backup disabled. On our server, app passwords are hashed with <code>argon2id</code> and National IDs are encrypted with AES-256-GCM and keyed HMAC.</li>
+    <li><strong>Access control &amp; minimization:</strong> Arena meetup notes and optional contact numbers are stripped from all public broadcasts and scrubbed automatically on session rollover. Rate limiting, brute-force lockouts, and authenticated sessions protect all account endpoints.</li>
+  </ul>
 
-<h2>4. How the app uses your school password</h2>
-<p>To reserve meals for you, the app signs in to the university hostel website (hostel.cu.edu.eg) with your national ID and school password, over HTTPS, <strong>directly from your phone</strong>. The app then reads your meal options and reservations and submits the reservations you chose. Whatever the hostel website returns is shown only on your phone. By entering your school password you authorize the app to do this on your behalf; see also the Terms of Use.</p>
+  <h2>5. Data Retention &amp; Account Deletion</h2>
+  <p>We retain your account profile, encrypted National ID, and subscription mirror only while your account remains active. Arena meetup notes and optional contact info from past evenings are scrubbed automatically on the next session rollover.</p>
+  <p>You can permanently delete your account and all server-stored account data (email, password hash, encrypted National ID, login sessions, subscription mirror, and Dinner Exchange Arena listings, profile, meetup notes, contact info, and blocks) at any time:</p>
+  <ul>
+    <li><strong>In the app:</strong> Settings &rarr; Account &rarr; Delete account.</li>
+    <li><strong>On the web (no app install required):</strong> <a href="https://hostel-meals-api.onrender.com/delete-account">https://hostel-meals-api.onrender.com/delete-account</a></li>
+  </ul>
+  <p><strong>What else to know about deletion:</strong></p>
+  <ul>
+    <li>Copies inside encrypted database backups are purged automatically as backups expire.</li>
+    <li>Deleting your account removes your data from our server immediately; to also erase your pseudonymous subscriber UUID record from RevenueCat, email <a href="mailto:hostelmealssupport@gmail.com">hostelmealssupport@gmail.com</a> from your registered address. Google Play retains billing/tax records under Google's own privacy policy.</li>
+    <li>Deleting your Hostel Meals account does <strong>not</strong> automatically cancel an active Google Play subscription. Cancel it in <strong>Google Play &rarr; Payments &amp; subscriptions &rarr; Subscriptions</strong>.</li>
+  </ul>
 
-<h2>5. Other companies that process data for us</h2>
-<ul>
-<li><strong>Google Play</strong> processes your purchase and payment. See Google's privacy policy.</li>
-<li><strong>RevenueCat</strong> manages subscriptions. It receives your random account identifier and your purchase information (not your email or national ID). See RevenueCat's privacy policy.</li>
-<li><strong>Render</strong> hosts our server and <strong>Neon</strong> hosts our database, in data centres in Frankfurt, Germany.</li>
-</ul>
-<p>We do not sell your data and we do not share it for advertising.</p>
+  <h2>6. Children's Privacy &amp; Safety</h2>
+  <p>Hostel Meals is intended for university hostel residents (adults aged 18+) and is not directed at children under 13. We do not knowingly collect personal data from children. See our <a href="https://laggy-0.github.io/hostel-meals-legal/terms.html#child-safety">Child Safety Standards</a> in our Terms of Use.</p>
 
-<h2>6. How long we keep data</h2>
-<p>We keep your account data until you delete your account. When you delete it we remove your email, password hash, national ID, subscription record and related webhook logs from our systems. Copies in our providers' backups are removed as those backups expire. Purchase records are held by Google and RevenueCat under their own policies, and we can ask RevenueCat to delete your customer record on request. <strong>Deleting your account does not cancel a Google Play subscription</strong>: cancel it in Google Play &rarr; Payments &amp; subscriptions &rarr; Subscriptions.</p>
-
-<h2>7. Your choices and rights</h2>
-<ul>
-<li><strong>Delete your account:</strong> in the app (Settings &rarr; Delete account) or on the web at <a href="https://hostel-meals-api.onrender.com/delete-account">hostel-meals-api.onrender.com/delete-account</a>, or by email.</li>
-<li><strong>Access or correct your data:</strong> email us. Your national ID cannot be changed in the app; contact support if it was entered wrongly.</li>
-<li><strong>Remove your school password:</strong> uninstall the app.</li>
-</ul>
-
-<h2>8. Security</h2>
-<p>Data travels over HTTPS. Passwords are hashed, national IDs are encrypted, and the school password is encrypted on your device. No system is perfectly secure, but we take reasonable measures to protect your data.</p>
-
-<h2>9. Children</h2>
-<p>The app is for university students and is not directed to children under 13. We do not knowingly collect their data.</p>
-
-<h2>10. Changes</h2>
-<p>If we change this policy we will update the date above and, for material changes, tell you in the app.</p>
-
-<h2>11. Contact</h2>
-<p>محمد موفق بهجت عبد الرحمن شعبان &middot; <a href="mailto:hostelmealssupport@gmail.com">hostelmealssupport@gmail.com</a></p>
-<p><a href="index.html">Back</a> &middot; <a href="terms.html">Terms of Use</a></p>
-</body></html>
+  <h2>7. Changes &amp; Contact</h2>
+  <p>We may update this Privacy Policy as the app evolves and will update the "Last Updated" date above. For any privacy questions, data access, or deletion requests, contact our privacy point of contact at <a href="mailto:hostelmealssupport@gmail.com">hostelmealssupport@gmail.com</a>.</p>
+</body>
+</html>
