@@ -25,10 +25,10 @@
 
   <h2>1. Information We Access, Collect, and Where It Lives</h2>
   <ul>
-    <li><strong>App Account Information (collected &amp; stored on our server):</strong> Email address, salted password hash (<code>argon2id</code>), internal account ID (UUID), and your 14-digit Egyptian National ID (stored using a keyed cryptographic HMAC for uniqueness plus AES-256-GCM encryption so one account belongs to one student).</li>
-    <li><strong>Hostel Portal Password (stored ONLY on your device):</strong> Your Cairo University hostel portal password is encrypted locally on your Android device using Tink AES-256-GCM backed by Android Keystore (<code>allowBackup="false"</code>). It is <strong>never</strong> transmitted to, seen by, or logged on our servers. Your phone connects directly to <code>hostel.cu.edu.eg</code>.</li>
-    <li><strong>Local Meal Plans &amp; History (stored ONLY on your device):</strong> Your selected meal dates, cached monthly meal receiving report, notification preferences, and local reservation history remain in app-private storage on your device and are automatically wiped when a different student signs in or when you delete your account.</li>
-    <li><strong>Subscription &amp; Purchase History:</strong> Purchases and billing are processed exclusively by Google Play. We use RevenueCat as a service provider to validate your subscription entitlement (<code>premium</code>) using your internal account UUID and mirror active/expiry status on our server. We never receive or store your payment card details.</li>
+    <li><strong>Google Sign-In Account Information (collected &amp; stored in Firebase Auth / Cloud Firestore):</strong> Verified Google email address, Firebase Auth User ID (UID), and your 14-digit Egyptian National ID (stored using a keyed cryptographic HMAC for uniqueness plus AES-256-GCM encryption so one account belongs to one student).</li>
+    <li><strong>Hostel Portal Password (Split-Key Encrypted — Device + Your Own Google Drive):</strong> Your Cairo University hostel portal password is encrypted locally on your Android device using Tink AES-256-GCM backed by Android Keystore with Android cloud backup and device-to-device transfer disabled (<code>allowBackup="false"</code> and Android <code>dataExtractionRules</code>). To save you from re-typing it on a new phone, an AES-256-GCM encrypted backup file (<code>hostel_cu_backup.json</code>) is stored inside your own Google account's private hidden <strong>Google Drive <code>appDataFolder</code></strong> (<code>drive.appdata</code> scope), while only a random 256-bit wrapping key lives in our Firestore database. Neither our servers nor Google Drive alone can read your hostel password. Your phone connects directly to <code>hostel.cu.edu.eg</code>.</li>
+    <li><strong>Local Meal Plans, Profile &amp; History (stored ONLY on your device):</strong> Your selected meal dates, cached monthly meal receiving report, cached student name and hostel profile photo fetched directly from <code>hostel.cu.edu.eg</code>, notification preferences, and local reservation history remain in app-private storage on your device and are automatically wiped when a different student signs in or when you delete your account.</li>
+    <li><strong>Subscription &amp; Purchase History:</strong> Purchases and billing are processed exclusively by Google Play. We use RevenueCat as a service provider to validate your subscription entitlement (<code>premium</code>) using your Firebase Auth UID and verified Google email, and mirror active/expiry status in Firestore. We never receive or store your payment card details.</li>
     <li><strong>Dinner Exchange Arena (Optional User-Generated Content):</strong> Only if you explicitly opt in and accept the in-app Arena consent &amp; conduct terms, our server processes:
       <ul>
         <li>Your selected hostel building room and your first name (displayed to other verified students in that building's room; your National ID is never shown).</li>
@@ -37,12 +37,14 @@
         <li>Your user block list (enforced bilaterally so blocked users cannot see or interact with each other) and safety reports submitted for moderation review.</li>
       </ul>
     </li>
-    <li><strong>Technical Connection Metadata:</strong> When your device connects to our backend API or RevenueCat, standard network request metadata (such as IP address) is transiently processed for security, abuse/rate-limit protection, and subscription validation. We do <strong>not</strong> collect GPS or precise location data.</li>
+    <li><strong>Technical Connection Metadata:</strong> When your device connects to our Cloudflare Worker API, Firebase Auth, or RevenueCat, standard network request metadata (such as IP address) is transiently processed for security, abuse/rate-limit protection, and subscription validation. We do <strong>not</strong> collect GPS or precise location data.</li>
+    <li><strong>Support Correspondence (Optional):</strong> If you voluntarily tap <em>Contact support</em> to email <a href="mailto:hostelmealssupport@gmail.com">hostelmealssupport@gmail.com</a>, your email app is pre-filled with basic non-identifying diagnostic details (app version, Android OS/API version, and phone manufacturer/model) which you may edit or remove before sending.</li>
   </ul>
 
   <h2>2. How We Use Information</h2>
   <ul>
-    <li>Create and authenticate your app account and keep one subscription tied to one student account.</li>
+    <li>Authenticate your account via Google Sign-In and keep one subscription tied to one student account.</li>
+    <li>Restore and verify your encrypted hostel credentials seamlessly across devices via your own Google Drive <code>appDataFolder</code>.</li>
     <li>Enable on-device meal reservations, confirmation prompts, drift checks, and pickup reminders.</li>
     <li>Operate the real-time Dinner Exchange Arena rooms, enforce user blocks, prevent spam/abuse, and investigate user safety reports.</li>
     <li>Respond to privacy inquiries and customer support requests sent to <a href="mailto:hostelmealssupport@gmail.com">hostelmealssupport@gmail.com</a>.</li>
@@ -52,28 +54,31 @@
   <h2>3. Service Providers</h2>
   <p>We use the following third-party service providers solely to operate Hostel Meals on our behalf under encrypted connections:</p>
   <ul>
-    <li><strong>Render &amp; Neon:</strong> Cloud hosting and PostgreSQL database infrastructure for our backend API and Arena WebSocket rooms.</li>
+    <li><strong>Cloudflare Workers &amp; Durable Objects:</strong> Backend API and real-time Dinner Exchange Arena WebSocket rooms.</li>
+    <li><strong>Google Firebase Authentication &amp; Cloud Firestore:</strong> Google Sign-In verification, account metadata, encrypted National ID, wrapped split-key storage, and Arena profiles/blocks/reports.</li>
+    <li><strong>Google Drive API (<code>drive.appdata</code>):</strong> App-private hidden storage inside your own Google account holding only AES-256-GCM ciphertext of your hostel credentials.</li>
     <li><strong>Google Play &amp; RevenueCat:</strong> Subscription billing and entitlement verification.</li>
   </ul>
 
   <h2>4. Data Security &amp; Handling Procedures</h2>
   <ul>
-    <li><strong>Encryption in transit:</strong> All communication between the Android app, our backend server, and RevenueCat is encrypted using HTTPS/TLS and WSS.</li>
-    <li><strong>Encryption at rest:</strong> On your phone, your hostel portal password and app session token are encrypted using Tink AES-256-GCM backed by Android Keystore with Android cloud backup disabled. On our server, app passwords are hashed with <code>argon2id</code> and National IDs are encrypted with AES-256-GCM and keyed HMAC.</li>
-    <li><strong>Access control &amp; minimization:</strong> Arena meetup notes and optional contact numbers are stripped from all public broadcasts and scrubbed automatically on session rollover. Rate limiting, brute-force lockouts, and authenticated sessions protect all account endpoints.</li>
+    <li><strong>Encryption in transit:</strong> All communication between the Android app, our Cloudflare Worker API, Firebase/Google Drive, and RevenueCat is encrypted using HTTPS/TLS and WSS.</li>
+    <li><strong>Encryption at rest:</strong> On your phone, your hostel portal password and cached account metadata are encrypted using Tink AES-256-GCM backed by Android Keystore with Android cloud backup and device-to-device transfer disabled. Cloud backup uses 2-of-2 split-key AES-256-GCM (ciphertext in your Google Drive <code>appDataFolder</code>, random wrapped key in Firestore). National IDs are encrypted with AES-256-GCM and keyed HMAC.</li>
+    <li><strong>Access control &amp; minimization:</strong> Cloud Firestore is locked behind strict default-deny client security rules (accessed only via authenticated Cloudflare Worker service calls). Arena meetup notes and optional contact numbers are stripped from all public broadcasts and scrubbed automatically on session rollover.</li>
   </ul>
 
   <h2>5. Data Retention &amp; Account Deletion</h2>
-  <p>We retain your account profile, encrypted National ID, and subscription mirror only while your account remains active. Arena meetup notes and optional contact info from past evenings are scrubbed automatically on the next session rollover.</p>
-  <p>You can permanently delete your account and all server-stored account data (email, password hash, encrypted National ID, login sessions, subscription mirror, and Dinner Exchange Arena listings, profile, meetup notes, contact info, and blocks) at any time:</p>
+  <p>We retain your account profile, encrypted National ID, split-key reference, and subscription mirror only while your account remains active. Arena meetup notes and optional contact info from past evenings are scrubbed automatically on the next session rollover.</p>
+  <p>You can permanently delete your account and all server-stored account data (Firebase Auth user, email, encrypted National ID, split-key backup key — immediately rendering any Google Drive ciphertext unreadable — subscription mirror, and Dinner Exchange Arena listings, profile, meetup notes, contact info, and blocks) at any time:</p>
   <ul>
-    <li><strong>In the app:</strong> Settings &rarr; Account &rarr; Delete account.</li>
-    <li><strong>On the web (no app install required):</strong> <a href="https://hostel-meals-api.onrender.com/delete-account">https://hostel-meals-api.onrender.com/delete-account</a></li>
+    <li><strong>In the app:</strong> Settings &rarr; Account &rarr; Delete account (also deletes the encrypted backup file from your Google Drive <code>appDataFolder</code>).</li>
+    <li><strong>On the web (no app install required):</strong> <a href="https://hostel-meals-api.hostel-server.workers.dev/delete-account">https://hostel-meals-api.hostel-server.workers.dev/delete-account</a></li>
   </ul>
   <p><strong>What else to know about deletion:</strong></p>
   <ul>
+    <li>Any safety reports previously filed against a deleted account remain in anonymized form (with your user reference cleared) for moderation and safety compliance.</li>
     <li>Copies inside encrypted database backups are purged automatically as backups expire.</li>
-    <li>Deleting your account removes your data from our server immediately; to also erase your pseudonymous subscriber UUID record from RevenueCat, email <a href="mailto:hostelmealssupport@gmail.com">hostelmealssupport@gmail.com</a> from your registered address. Google Play retains billing/tax records under Google's own privacy policy.</li>
+    <li>Deleting your account removes your data from our server immediately; to also erase your pseudonymous subscriber ID record from RevenueCat, email <a href="mailto:hostelmealssupport@gmail.com">hostelmealssupport@gmail.com</a> from your registered address. Google Play retains billing/tax records under Google's own privacy policy.</li>
     <li>Deleting your Hostel Meals account does <strong>not</strong> automatically cancel an active Google Play subscription. Cancel it in <strong>Google Play &rarr; Payments &amp; subscriptions &rarr; Subscriptions</strong>.</li>
   </ul>
 
